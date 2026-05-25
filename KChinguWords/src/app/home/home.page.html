@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      KChinguWords: Kamus Bahasa Korea
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+
+  <div class="search-box">
+  <ion-input
+    placeholder="Masukkan Kata"
+    [(ngModel)]="input"
+    (ionFocus)="onFocus()"
+    (ionInput)="onInput()"
+    (KeyUp.enter)="cariKata()">
+  </ion-input>
+
+  <ion-button fill="clear" slot="end" (click)="cariKata()">
+    <ion-icon name="search"></ion-icon>
+  </ion-button>
+  </div>
+
+  <ion-list *ngIf="showHistory && history.length > 0" class="history-box">
+
+  <ion-item *ngFor="let item of history; let i = index">
+
+    <ion-label (click)="pilihHistory(item)">
+      {{ item }}
+    </ion-label>
+
+    <ion-button fill="clear" color="medium" (click)="hapusHistoryItem(i)">
+      Hapus
+    </ion-button>
+
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-label class="hapus-semua" (click)="hapusSemuaHistory()">
+      Hapus semua history
+    </ion-label>
+  </ion-item>
+
+</ion-list>
+
+  <ion-button class="btn-bookmark" expand="full" routerLink="/bookmark">
+    Bookmark
+  </ion-button>
+
+  <div class="watermark">
+  KChinguWords
+</div>
+
+  <ion-list *ngIf="hasil && hasil.length > 0">
+
+  <ion-item *ngFor="let item of hasil">
+    <ion-label>
+      <h2>{{ item.korea }}</h2>
+      <p>{{ item.indo }}</p>
+    </ion-label>
+
+    <ion-button class="btn-simpan" (click)="simpanBookmark(item)">
+      <ion-icon name="bookmark-outline"></ion-icon> Simpan
+    </ion-button>
+  </ion-item>
+
+</ion-list>
+
+  <div *ngIf="sudahCari && hasil && hasil.length === 0" class="empty-state">
+  Kata tidak ditemukan
+</div>
+</ion-content>

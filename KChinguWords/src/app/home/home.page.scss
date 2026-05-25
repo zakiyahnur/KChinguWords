@@ -1,0 +1,118 @@
+#container {
+  text-align: center;
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#container strong {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+#container p {
+  font-size: 16px;
+  line-height: 22px;
+
+  color: #8c8c8c;
+
+  margin: 0;
+}
+
+#container a {
+  text-decoration: none;
+}
+
+.history-box {
+  max-height: 150px; /* kira-kira 3 item */
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.hapus-semua {
+  font-size: 12px;
+  color: gray;
+  text-align: center;
+  width: 100%;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box ion-input {
+  flex: 1;
+}
+
+.search-box ion-button {
+  height: 40px;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 20px;
+  color: gray;
+}
+
+ion-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+ion-input {
+  --highlight-color-focused: #6ba8ff;
+  --highlight-color-valid: #6ba8ff;
+  --highlight-color-invalid: #6ba8ff;
+}
+
+ion-button {
+  margin-top: 16px;
+}
+
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 32px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+
+  color: rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.btn-bookmark {
+  --background: #4f8df7;
+  --border-radius: 12px;
+  font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 6px 14px rgba(79, 141, 247, 0.5);
+}
+
+ion-content {
+  --background: #bfcfe5;
+}
+
+.btn-simpan {
+  --background: #91b2ec;
+  --color: #1a1a1a;
+  --border-radius: 10px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-simpan ion-icon {
+  margin-right: 6px;
+}

@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/home"></ion-back-button>
+  </ion-buttons>
+
+    <ion-title>BOOKMARK</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+   <div class="watermark">
+    KChinguWords
+  </div>
+
+  <ion-list *ngIf="bookmark.length > 0; else kosong">
+    <ion-item *ngFor="let item of bookmark; let i = index">
+      <ion-label>
+        <h2>{{ item.korea }}</h2>
+        <p>{{ item.indo }}</p>
+      </ion-label>
+
+      <ion-button class="btn-hapus" fill="solid" (click)="hapusBookmark(i)">
+  Hapus
+</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #kosong>
+    <div class="empty-bookmark">
+      Belum ada bookmark
+    </div>
+  </ng-template>
+
+</ion-content>
